@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fault-Tree Diagnostic Agent: architecture</title><!-- The source of architecture.webp: open it in a browser, 960 pixels wide, and take a picture. --><style>*{box-sizing:border-box;margin:0}body{width:960px;padding:34px 36px;background:#060607;color:#ece7da;font:16.5px/1.4 'Segoe UI',system-ui,sans-serif}
+h2{font-size:17px;font-weight:600;color:#f3e5ab;margin:0 0 14px}h2:not(:first-child){margin-top:34px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 142px 262px;align-items:center;position:relative;margin-bottom:26px}
+.row:not(.last)::after{content:"";position:absolute;left:calc((100% - 404px)/2);bottom:-20px;border:7px solid transparent;border-bottom:0;border-top:9px solid #d4af37}
+.box{padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:#121216}
+.main{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:66px}
+.box{text-wrap:balance}.box b{display:block;color:#fff;font-weight:600}.box span{color:#b9b4a6;font-size:15px}
+.tag{flex:none;padding:2px 12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-style:normal;font-size:14px;color:#b9b4a6}
+.AI .tag{border-color:#d4af37;background:#d4af37;color:#141006;font-weight:600}.AI{border-color:#d4af37;background:#1d1808}
+.Person .tag{border-color:#7fb2f5;color:#7fb2f5}
+.end{border:2px solid #d4af37;background:#1d1808}
+.way{position:relative;text-align:center;font-size:14.5px;color:#f3e5ab;padding-bottom:26px;line-height:1.25}
+.way::before{content:"";position:absolute;left:10px;right:16px;bottom:13px;border-top:2px solid var(--c,#8d8879)}
+.way::after{content:"";position:absolute;right:9px;bottom:8px;border:6px solid transparent;border-right:0;border-left:9px solid var(--c,#8d8879)}
+.way.in::before{left:16px;right:10px}.way.in::after{right:auto;left:9px;border:6px solid transparent;border-left:0;border-right:9px solid #8d8879}
+.stop{border-color:#ff6b5e}.stop b{color:#ff8a80}</style><body>
+<h2>First: read the fault tree</h2>
+<div class="row "><div class="box main Code "><div><b>Find the boxes and arrows</b><span>from a PDF or a scan. In a scan, AI copies the words</span></div><i class="tag">Code</i></div></div>
+<div class="row last"><div class="box main Code "><div><b>Is the tree complete?</b><span>every question needs a yes and a no arrow</span></div><i class="tag">Code</i></div><div class="way " style="--c:#ff6b5e">no</div><div class="box stop"><b>A person looks at it</b><span>The page is not used</span></div></div>
+<h2>Then: talk with the operator</h2>
+<div class="row "><div class="box main Person "><div><b>The operator says what is wrong</b><span>typed, in their own words</span></div><i class="tag">Person</i></div></div>
+<div class="row "><div class="box main Code "><div><b>Is there a danger sign?</b><span>such as smoke, checked in every message</span></div><i class="tag">Code</i></div><div class="way " style="--c:#ff6b5e">yes</div><div class="box stop"><b>Call a person</b><span>The agent asks nothing more</span></div></div>
+<div class="row "><div class="box main Code "><div><b>Does one tree fit the trouble?</b><span>only for the first message</span></div><i class="tag">Code</i></div><div class="way " style="--c:#ff6b5e">none, or several</div><div class="box stop"><b>Call a person</b><span>A person decides</span></div></div>
+<div class="row "><div class="box main AI "><div><b>Turn the words into facts</b><span>seen, heard or a guess, with the exact quote</span></div><i class="tag">AI</i></div><div class="way " style="--c:#ff6b5e">model fails</div><div class="box stop"><b>Call a person</b><span>The words are kept</span></div></div>
+<div class="row "><div class="box main Code "><div><b>Were these words really said?</b><span>each quote must be in the message</span></div><i class="tag">Code</i></div><div class="way " style="--c:#ff6b5e">no</div><div class="box stop"><b>Refused</b><span>The fact is never used</span></div></div>
+<div class="row "><div class="box main Person "><div><b>Did I understand you?</b><span>the operator gives a tick or a cross</span></div><i class="tag">Person</i></div><div class="way " style="">cross</div><div class="box "><b>Not known</b><span>It rules nothing out</span></div></div>
+<div class="row "><div class="box main Code "><div><b>Follow the arrows</b><span>find the next question</span></div><i class="tag">Code</i></div><div class="way " style="">something to ask</div><div class="box "><b>Ask the operator</b><span>The answer starts again at the danger check</span></div></div>
+<div class="row last"><div class="box main Code end"><div><b>Handover for the mechanic</b><span>likely causes, what was tried and what is missing</span></div><i class="tag">Code</i></div></div>
+</body></html>

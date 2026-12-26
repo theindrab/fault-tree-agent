@@ -49,26 +49,7 @@ A word such as smoke or spraying is checked by code, before any AI. The agent th
 
 ## How it works
 
-```mermaid
-flowchart TB
-    PAGE["Fault tree<br/>PDF or scan"] --> SHAPES["Find boxes and arrows<br/>code"] --> WHOLE{"Is the tree complete?<br/>code"}
-    WHOLE -- "no" --> LOOK["A person looks at the page"]
-    WHOLE -- "yes" --> TREE[("The tree")]
-    OP["The operator's words"] --> SAFE{"Danger sign?<br/>code"}
-    SAFE -- "yes" --> PERSON["Call a person"]
-    SAFE -- "no" --> PICK{"Does one tree fit?<br/>code"}
-    PICK -- "none, or several" --> PERSON
-    PICK -- "yes" --> READ["Words into facts<br/>AI model"]
-    READ --> CHECK{"Were these words<br/>really said? code"}
-    CHECK -- "no" --> DROP["Refused"]
-    CHECK -- "yes" --> TICK["Operator confirms<br/>tick or cross"]
-    TICK --> WALK{"Follow the arrows<br/>code"}
-    WALK -- "something to ask" --> ASK["Ask the operator"]
-    ASK -- "waits for the answer" --> SAFE
-    WALK -- "nothing left to ask" --> OUT["Handover for the mechanic"]
-    TREE --> PICK
-    TREE --> WALK
-```
+![How it works, step by step. Code finds the boxes and arrows and refuses a tree that is not complete. Then the operator says what is wrong. Code looks for danger signs and checks that one tree fits. AI turns the words into facts. Code checks that the words were really said, the operator gives a tick or a cross, and code follows the arrows to the next question. At the end, code writes the handover for the mechanic.](docs/architecture.webp)
 
 [LangGraph](https://github.com/langchain-ai/langgraph) runs the conversation. It stops at each question and at each tick, keeps the state, and continues when the operator answers.
 
