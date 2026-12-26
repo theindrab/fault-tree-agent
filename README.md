@@ -5,7 +5,7 @@
 
 **A machine stops. The operator says what is wrong in their own words. The agent follows the fault tree, asks the right next question, and gives the mechanic a handover: what is known, what was tried and what is still missing.**
 
-AI does one job here: it turns words into facts. Code reads the tree, follows the arrows and writes the handover, and every fact must quote words that were really said.
+AI only works with words: it turns what the operator says into facts, and copies the text from a scan. Code finds the boxes and arrows, follows them and writes the handover, and every fact must quote words that were really said.
 
 It is a prototype. The machines, trees and cases are made up. Do not use them on a real machine.
 
