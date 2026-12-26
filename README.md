@@ -15,7 +15,7 @@ It is a prototype. The machines, trees and cases are made up. Do not use them on
 
 ### 1. It reads a fault tree from a page
 
-Give it a PDF, a scan or a photo. Code finds every box, line and arrowhead. If one arrow is missing, the page is not used and a person must look at it, because half a tree can lead to the wrong repair.
+Give it a PDF or a scan. Code finds every box, line and arrowhead. If one arrow is missing, the page is not used and a person must look at it, because half a tree can lead to the wrong repair.
 
 ![The page of the fault tree, with a green frame around every box and a dot on every yes and no arrow.](docs/page.webp)
 
@@ -51,7 +51,7 @@ A word such as smoke or spraying is checked by code, before any AI. The agent th
 
 ```mermaid
 flowchart TB
-    PAGE["Fault tree<br/>PDF, scan or photo"] --> SHAPES["Find boxes and arrows<br/>code"] --> WHOLE{"Is the tree complete?<br/>code"}
+    PAGE["Fault tree<br/>PDF or scan"] --> SHAPES["Find boxes and arrows<br/>code"] --> WHOLE{"Is the tree complete?<br/>code"}
     WHOLE -- "no" --> LOOK["A person looks at the page"]
     WHOLE -- "yes" --> TREE[("The tree")]
     OP["The operator's words"] --> SAFE{"Danger sign?<br/>code"}
@@ -166,7 +166,7 @@ So here code checks and follows the tree, and every fact is checked against what
 
 - A quote proves the words were said. It does not prove the model understood them, or that they fit the question. The tick catches wrong answers, not wrong quotes.
 - Danger signs are found by simple words, so "no smoke" also calls a person. A danger described in other words could be missed.
-- It reads one style of page: numbered boxes, straight lines, and YES or NO beside each arrow. One tree per page, typed English only.
+- I tested PDFs and simulated scans, not phone photos. It reads one style of page: numbered boxes, straight lines, and YES or NO beside each arrow. One tree per page, typed English only.
 - A conversation is kept in memory, so it is lost when the program stops.
 
 ## Roadmap
