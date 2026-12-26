@@ -1,0 +1,31 @@
+# Fixed phrases for the offline stand-in, which only looks for these words. A real model does not use this file.
+"Look at the oil window on the tank. Is the oil below the mark?":
+  "yes": ['oil is low', 'oil is below', 'below the mark']
+  "no": ['oil is fine', 'oil level is fine', 'oil is above']
+"Is there fresh oil under the machine?":
+  "yes": ['oil on the ground', 'oil under', 'dripping', 'puddle']
+  "no": ['ground is dry', 'no oil under']
+"Is the oil temperature light on?":
+  "yes": ['temperature light is on', 'temperature light came on']
+  "no": ['temperature light is off', 'no warning lights']
+"Is the cooler behind the grille covered in dust?":
+  "yes": ['covered in dust', 'cooler is dirty', 'full of dust']
+  "no": ['cooler is clean']
+"Is every movement slow, and not just one?":
+  "yes": ['everything is slow', 'all the movements', 'every movement']
+  "no": ['only the bucket', 'only the boom', 'just the bucket']
+"Turn the key one step. Do the dashboard lights come on?":
+  "yes": ['lights come on', 'lights are on']
+  "no": ['no lights', 'dashboard is dead', 'lights are off']
+"Are the battery connections loose, or covered in white powder?":
+  "yes": ['white powder', 'connection is loose']
+  "no": ['connections are clean', 'connections look good']
+"Does the engine turn over when you try to start it?":
+  "yes": ['turns over', 'engine is turning']
+  "no": ['only a click', 'just clicks', 'nothing turns']
+"Does the fuel gauge show empty?":
+  "yes": ['tank is empty', 'gauge shows empty']
+  "no": ['tank is full', 'half a tank', 'plenty of fuel']
+"Is the gear lever in neutral?":
+  "yes": ['is in neutral']
+  "no": ['not in neutral', 'was in gear']

@@ -1,0 +1,48 @@
+title: Conveyor belt stops by itself
+starts_when:
+- belt stops
+- belt stopped
+- conveyor
+safe_now:
+- Press the emergency stop.
+- Never clear a jam while the belt has power.
+start: '1'
+steps:
+  '1':
+    ask: Is an emergency stop button pressed in?
+    if_yes: '2'
+    if_no: '3'
+    by: operator
+  '3':
+    ask: Is the motor too hot to stand next to?
+    if_yes: '4'
+    if_no: '5'
+    by: operator
+  '4':
+    ask: Is material jammed under the belt?
+    if_yes: '6'
+    if_no: '7'
+    by: operator
+  '5':
+    ask: Does the belt run to one side?
+    if_yes: '8'
+    if_no: '9'
+    by: operator
+  '7':
+    ask: Is the bearing of the drive roller loose?
+    if_yes: '10'
+    if_no: '11'
+    by: mechanic
+  '8':
+    ask: Are the end rollers out of line?
+    if_yes: '12'
+    if_no: '13'
+    by: mechanic
+causes:
+  '2': An emergency stop was pressed
+  '6': Jammed material overloads the motor
+  '9': The speed sensor is dirty
+  '10': The bearing is worn
+  '11': The motor is too small for the load
+  '12': The rollers are out of line
+  '13': The belt has stretched on one side

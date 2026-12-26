@@ -1,0 +1,56 @@
+title: Engine does not start
+starts_when:
+- not start
+- won't start
+- doesn't start
+- didn't start
+- no start
+safe_now:
+- Put the machine in neutral, set the parking brake and take the key out.
+- Do not try to start it with a cable from another machine.
+start: '1'
+steps:
+  '1':
+    ask: Turn the key one step. Do the dashboard lights come on?
+    if_yes: '2'
+    if_no: '3'
+    by: operator
+  '2':
+    ask: Does the engine turn over when you try to start it?
+    if_yes: '4'
+    if_no: '5'
+    by: operator
+  '3':
+    ask: Are the battery connections loose, or covered in white powder?
+    if_yes: '6'
+    if_no: '7'
+    by: operator
+  '4':
+    ask: Does the fuel gauge show empty?
+    if_yes: '8'
+    if_no: '9'
+    by: operator
+  '5':
+    ask: Is the gear lever in neutral?
+    if_yes: '10'
+    if_no: '11'
+    by: operator
+  '9':
+    ask: Take out the fuel filter. Is it blocked?
+    if_yes: '12'
+    if_no: '13'
+    by: mechanic
+  '10':
+    ask: Measure at the starter with the key turned. Does it get power?
+    if_yes: '14'
+    if_no: '15'
+    by: mechanic
+causes:
+  '6': A battery connection is loose or dirty
+  '7': The battery is flat
+  '8': The tank is empty
+  '11': The machine was left in gear, so it blocks the start
+  '12': The fuel filter is blocked
+  '13': Air got into the fuel line
+  '14': The starter motor is broken
+  '15': The relay of the starter is broken

@@ -1,0 +1,42 @@
+title: Generator runs but gives no power
+starts_when:
+- no power
+- no electricity
+- gives nothing
+safe_now:
+- Do not touch any cable or socket.
+- Keep the area dry.
+start: '1'
+steps:
+  '1':
+    ask: Is the main switch on the panel in the ON position?
+    if_yes: '2'
+    if_no: '3'
+    by: operator
+  '2':
+    ask: Does the voltage meter show zero?
+    if_yes: '4'
+    if_no: '5'
+    by: operator
+  '4':
+    ask: Has it been unused for more than three months?
+    if_yes: '6'
+    if_no: '7'
+    by: operator
+  '5':
+    ask: Does it work when only one machine is plugged in?
+    if_yes: '8'
+    if_no: '9'
+    by: operator
+  '7':
+    ask: Is there voltage at the winding?
+    if_yes: '10'
+    if_no: '11'
+    by: mechanic
+causes:
+  '3': The main switch is off
+  '6': It lost its magnetism in storage
+  '8': Too many machines are plugged in
+  '9': The output socket is broken
+  '10': The voltage regulator is broken
+  '11': The winding is broken

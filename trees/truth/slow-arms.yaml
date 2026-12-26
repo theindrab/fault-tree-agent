@@ -1,0 +1,48 @@
+title: Loader arms are slow or weak
+starts_when:
+- slow
+- weak
+- sluggish
+- lifting
+safe_now:
+- Lower the arms to the ground and stop the engine.
+- Do not open any cap or hose. The oil can be hot and under pressure.
+start: '1'
+steps:
+  '1':
+    ask: Look at the oil window on the tank. Is the oil below the mark?
+    if_yes: '2'
+    if_no: '3'
+    by: operator
+  '2':
+    ask: Is there fresh oil under the machine?
+    if_yes: '4'
+    if_no: '5'
+    by: operator
+  '3':
+    ask: Is the oil temperature light on?
+    if_yes: '6'
+    if_no: '7'
+    by: operator
+  '6':
+    ask: Is the cooler behind the grille covered in dust?
+    if_yes: '8'
+    if_no: '9'
+    by: operator
+  '7':
+    ask: Is every movement slow, and not just one?
+    if_yes: '9'
+    if_no: '10'
+    by: operator
+  '9':
+    ask: Measure the pump pressure. Is it below the value in the manual?
+    if_yes: '11'
+    if_no: '12'
+    by: mechanic
+causes:
+  '4': A hose or a fitting is leaking
+  '5': The oil was not filled up
+  '8': The cooler is blocked, so the oil gets too hot
+  '10': The seal in one cylinder is worn
+  '11': The pump is worn
+  '12': The main valve is stuck

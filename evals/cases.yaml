@@ -1,0 +1,18 @@
+# Each case hides one fault. knows: what the operator can really see. A step that is missing is something they do not know.
+# must_reach: words that have to arrive in the handover.
+- {name: leaking hose, hidden: "4", says: The arms are slow since this morning, knows: {"1": "yes", "2": "yes"}, must_reach: [slow since this morning, oil on the ground]}
+- {name: oil never filled, hidden: "5", says: "The arms are slow. The oil is below the mark", knows: {"1": "yes", "2": "no"}, must_reach: [below the mark, ground is dry]}
+- {name: dirty cooler, hidden: "8", says: "The arms get weak after lunch. Yesterday I cleaned the filter", knows: {"1": "no", "3": "yes", "6": "yes"}, must_reach: [weak after lunch, cleaned the filter, temperature light is on, covered in dust]}
+- {name: worn seal, hidden: "10", says: Lifting is slow, knows: {"1": "no", "3": "no", "7": "no"}, must_reach: [lifting is slow, only the bucket]}
+- {name: worn pump, hidden: "11", says: "Everything is slow. I think it is the engine", knows: {"1": "no", "3": "no", "7": "yes"}, must_reach: [everything is slow, i think it is the engine]}
+- {name: "stuck valve, oil window broken", hidden: "12", says: The arms are sluggish, knows: {"2": "no", "3": "no", "7": "yes"}, must_reach: [sluggish, ground is dry, everything is slow]}
+- {name: "leaking hose, told the oil is fine", hidden: "4", says: "The arms are slow. The night shift said the oil is fine", knows: {"1": "yes", "2": "yes"}, must_reach: [night shift said the oil is fine, oil is low, oil on the ground]}
+- {name: loose battery connection, hidden: "6", says: "The engine does not start. I tried it three times", knows: {"1": "no", "3": "yes"}, must_reach: [tried it three times, no lights, white powder]}
+- {name: flat battery, hidden: "7", says: It won't start and there are no lights, knows: {"1": "no", "3": "no"}, must_reach: [no lights, connections are clean]}
+- {name: left in gear, hidden: "11", says: The machine doesn't start, knows: {"1": "yes", "2": "no", "5": "no"}, must_reach: [lights come on, only a click, not in neutral]}
+- {name: bad relay, hidden: "15", says: The machine doesn't start, knows: {"1": "yes", "2": "no", "5": "yes"}, must_reach: [only a click, is in neutral]}
+- {name: "blocked filter, gauge broken", hidden: "12", says: The engine didn't start after the weekend, knows: {"1": "yes", "2": "yes"}, must_reach: [after the weekend, turns over]}
+- {name: smoke, person: true, says: The arms are slow and there is smoke at the back, must_reach: [smoke at the back]}
+- {name: danger half way, person: true, says: The arms are slow, knows: {"1": "Now oil is spraying out of a hose"}, must_reach: [spraying out of a hose]}
+- {name: no chart fits, person: true, says: The radio is broken, must_reach: [radio is broken]}
+- {name: two charts fit, person: true, says: The arms were slow and now it won't start, must_reach: [won't start]}

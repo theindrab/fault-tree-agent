@@ -1,0 +1,36 @@
+title: Water pump runs but gives no water
+starts_when:
+- no water
+- no flow
+- pump runs dry
+safe_now:
+- Switch the pump off at the panel.
+- Keep your hands away from the coupling.
+start: '1'
+steps:
+  '1':
+    ask: Is the inlet valve open?
+    if_yes: '2'
+    if_no: '3'
+    by: operator
+  '2':
+    ask: Is the water in the tank above the pump inlet?
+    if_yes: '4'
+    if_no: '5'
+    by: operator
+  '4':
+    ask: Do you hear a rattling noise like gravel?
+    if_yes: '6'
+    if_no: '7'
+    by: operator
+  '7':
+    ask: Open the inspection cover. Is the impeller worn?
+    if_yes: '8'
+    if_no: '9'
+    by: mechanic
+causes:
+  '3': The inlet valve was left closed
+  '5': The tank is too low
+  '6': Air is getting into the suction pipe
+  '8': The impeller is worn
+  '9': Something is blocking the outlet pipe

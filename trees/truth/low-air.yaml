@@ -1,0 +1,48 @@
+title: Air compressor does not reach pressure
+starts_when:
+- low pressure
+- no air
+- low air
+safe_now:
+- Stand away from the hoses. A loose hose can whip.
+- Do not tighten anything while there is pressure.
+start: '1'
+steps:
+  '1':
+    ask: Can you hear air leaking?
+    if_yes: '2'
+    if_no: '3'
+    by: operator
+  '2':
+    ask: Does the noise come from a hose?
+    if_yes: '4'
+    if_no: '5'
+    by: operator
+  '3':
+    ask: Is the air filter grey with dust?
+    if_yes: '6'
+    if_no: '7'
+    by: operator
+  '7':
+    ask: Does the drive belt squeal at the start?
+    if_yes: '8'
+    if_no: '9'
+    by: operator
+  '9':
+    ask: Do the piston rings pass the leak test?
+    if_yes: '10'
+    if_no: '11'
+    by: mechanic
+  '10':
+    ask: Does the pressure switch stop it too early?
+    if_yes: '12'
+    if_no: '13'
+    by: mechanic
+causes:
+  '4': A hose is leaking
+  '5': The safety valve does not close
+  '6': The air filter is blocked
+  '8': The drive belt is slipping
+  '11': The piston rings are worn
+  '12': The pressure switch is set too low
+  '13': The inlet valve plate is broken
